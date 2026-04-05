@@ -1,0 +1,22 @@
+spring:
+  security:
+    user:
+      name: h2r # Задаем пароль
+      password: 526491 # Задаем логин
+      roles: ADMIN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+      enabled: true
+app:
+  memory-eater:
+    size-mb: 1000

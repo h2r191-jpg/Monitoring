@@ -1,0 +1,56 @@
+{
+  "__inputs": [],
+  "dashboard": {
+    "id": null,
+    "title": "Spring Boot Monitoring",
+    "panels": [
+      {
+        "id": 1,
+        "title": "HTTP Requests",
+        "type": "timeseries",
+        "targets": [
+          {
+            "expr": "rate(app_http_requests_total[5m])",
+            "legendFormat": "Requests"
+          }
+        ],
+        "datasource": "Prometheus",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "Errors 404/500",
+        "type": "timeseries",
+        "targets": [
+          {
+            "expr": "rate(app_http_errors_404_total[5m])",
+            "legendFormat": "404"
+          },
+          {
+            "expr": "rate(app_http_errors_500_total[5m])",
+            "legendFormat": "500"
+          }
+        ],
+        "datasource": "Prometheus",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+      },
+      {
+        "id": 3,
+        "title": "Heap Memory %",
+        "type": "timeseries",
+        "targets": [
+          {
+            "expr": "100 * jvm_memory_used_bytes{area=\"heap\"} / jvm_memory_max_bytes{area=\"heap\"}",
+            "legendFormat": "Heap"
+          }
+        ],
+        "datasource": "Prometheus",
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 8}
+      }
+    ],
+    "time": {"from": "now-1h", "to": "now"},
+    "timezone": "",
+    "refresh": "30s"
+  },
+  "overwrite": false
+}

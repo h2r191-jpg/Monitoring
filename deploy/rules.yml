@@ -1,0 +1,19 @@
+groups:
+  - name: spring-boot-alerts
+    rules:
+      - alert: HighMemoryUsage
+        expr: jvm_memory_used_bytes{area="heap"} > 800 * 1024 * 1024
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage on {{ $labels.instance }}"
+          description: "Memory usage is above 800 MB and has been so for more than 2 minutes."
+      - alert: TooMany404Errors
+        expr: rate(app_http_errors_404_total[5m]) > 5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Too many 404 errors on {{ $labels.instance }}"
+          description: "More than 5 404 errors per minute in the last 5 minutes."

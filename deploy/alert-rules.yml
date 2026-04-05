@@ -1,0 +1,16 @@
+groups:
+  - name: memory_alerts
+    rules:
+      - alert: HighMemoryUsage
+        expr: jvm_memory_used_bytes{area="heap"} / jvm_memory_max_bytes * 100 > 80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Память {{ $labels.job }} > 80%"
+
+      - alert: CriticalMemory
+        expr: jvm_memory_used_bytes{area="heap"} / jvm_memory_max_bytes * 100 > 95
+        for: 1m
+        labels:
+          severity
