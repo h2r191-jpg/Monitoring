@@ -2,19 +2,14 @@
   "__inputs": [],
   "dashboard": {
     "id": null,
-    "title": "Spring Boot Monitoring",
+    "title": "Spring Boot Micrometer",
     "panels": [
       {
         "id": 1,
         "title": "HTTP Requests",
         "type": "timeseries",
-        "targets": [
-          {
-            "expr": "rate(app_http_requests_total[5m])",
-            "legendFormat": "Requests"
-          }
-        ],
-        "datasource": "Prometheus",
+        "targets": [{"expr": "rate(app_http_requests_total[5m])", "legendFormat": "Requests"}],
+        "datasource": {"type": "prometheus", "uid": "Prometheus"},
         "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
       },
       {
@@ -22,29 +17,18 @@
         "title": "Errors 404/500",
         "type": "timeseries",
         "targets": [
-          {
-            "expr": "rate(app_http_errors_404_total[5m])",
-            "legendFormat": "404"
-          },
-          {
-            "expr": "rate(app_http_errors_500_total[5m])",
-            "legendFormat": "500"
-          }
+          {"expr": "rate(app_http_errors_404_total[5m])", "legendFormat": "404"},
+          {"expr": "rate(app_http_errors_500_total[5m])", "legendFormat": "500"}
         ],
-        "datasource": "Prometheus",
+        "datasource": {"type": "prometheus", "uid": "Prometheus"},
         "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
       },
       {
         "id": 3,
         "title": "Heap Memory %",
         "type": "timeseries",
-        "targets": [
-          {
-            "expr": "100 * jvm_memory_used_bytes{area=\"heap\"} / jvm_memory_max_bytes{area=\"heap\"}",
-            "legendFormat": "Heap"
-          }
-        ],
-        "datasource": "Prometheus",
+        "targets": [{"expr": "100 * jvm_memory_used_bytes{area=\"heap\"} / jvm_memory_max_bytes{area=\"heap\"}", "legendFormat": "Heap"}],
+        "datasource": {"type": "prometheus", "uid": "Prometheus"},
         "gridPos": {"h": 8, "w": 24, "x": 0, "y": 8}
       }
     ],
@@ -52,5 +36,5 @@
     "timezone": "",
     "refresh": "30s"
   },
-  "overwrite": false
+  "overwrite": true
 }

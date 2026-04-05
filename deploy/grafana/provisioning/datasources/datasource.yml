@@ -3,8 +3,10 @@ datasources:
   - name: Prometheus
     type: prometheus
     access: proxy
+    orgId: 1
     url: http://prometheus:9090
-    isDefault: true
     basicAuth: true
     basicAuthUser: h2r
     basicAuthPassword: 526491
+    isDefault: true
+    editable: true
